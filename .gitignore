@@ -1,0 +1,33 @@
+# Banco de Questões AED1 — arquivos que nunca entram no repositório.
+# Repositório público: segredos ficam SEMPRE fora (decisão da etapa 5).
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Preferências pessoais do Claude Code (o que é do projeto fica em CLAUDE.md e .claude/settings.json)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python e uv
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
