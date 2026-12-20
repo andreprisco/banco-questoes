@@ -1,4 +1,4 @@
-<!-- CLAUDE.md v1.1 (2026-12-08). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
+<!-- CLAUDE.md v1.2 (2026-12-20). v1.2: o plano do passo 4 começa pela issue em linguagem simples (#35). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
 # Banco de Questões AED1
 
 API REST para professores e monitores de AED1 (FURG) cadastrarem, revisarem e reaproveitarem questões discursivas, montarem listas e exportarem em LaTeX e DOCX.
@@ -38,7 +38,7 @@ Python 3.12 · FastAPI · PostgreSQL 17 · psycopg 3 **síncrono** · Pydantic �
 1. Leia a issue inteira (`gh issue view <n>`): objetivo, **Inclui**, **Não inclui**, referências e critérios de aceite.
 2. Confira a Definition of Ready. Se houver dúvida que afete a issue, **pare e pergunte** antes de escrever código.
 3. Crie a branch a partir da `main` atualizada: `issue-<n>-<descricao-curta>`.
-4. Apresente um plano curto (arquivos, migrations, testes) e espere o OK do professor.
+4. Apresente um plano e espere o OK do professor. Ele começa explicando, em linguagem simples, o que a issue pede, com cada referência citada (UC, RN, D, S, B, ADR) traduzida numa frase; depois vêm os arquivos, as migrations e os testes.
 5. Escreva primeiro os testes dos critérios de aceite, veja-os falhar, depois implemente.
 6. Commits pequenos, em português, no formato `tipo: descrição` (`feat`, `fix`, `test`, `refactor`, `docs`, `chore`).
 7. Com `make check` verde, envie a branch e abra o PR com `gh pr create`, no formato da seção "PR".
