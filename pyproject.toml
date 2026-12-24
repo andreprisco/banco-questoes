@@ -1,0 +1,46 @@
+[project]
+name = "banco-questoes"
+version = "0.1.0"
+description = "API REST do Banco de Questões AED1 (FURG)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "pydantic-settings>=2.16.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+# O backend de build não é travado pelo uv.lock: o limite superior o mantém na série do uv do projeto (0.13.x).
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# E/W: estilo (pycodestyle) · F: erros (pyflakes) · I: ordem dos imports · B: armadilhas comuns
+# UP: sintaxe moderna · SIM: simplificações · N: nomes · S: segurança (bandit; S608 = SQL montado por string)
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Só nos testes: `assert` é a forma do pytest (S101) e o teste do portão chama o mypy por subprocess (S603).
+"tests/**" = ["S101", "S603"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
