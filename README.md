@@ -25,7 +25,7 @@ make run               # sobe a API em http://127.0.0.1:8000; documentação em 
 
 ### Configuração
 
-A aplicação lê variáveis de ambiente com o prefixo `BQ_` e, se existir, o arquivo `.env`. Uma variável exportada no terminal vale mais do que a do `.env`. Todas as variáveis estão no [`.env.example`](.env.example).
+A aplicação lê variáveis de ambiente com o prefixo `BQ_` e, se existir, o arquivo `.env`. Uma variável exportada no terminal vale mais do que a do `.env`. O `.env` é estrito: uma linha que a aplicação não conhece (inclusive um nome digitado errado) impede a aplicação de subir. Todas as variáveis estão no [`.env.example`](.env.example).
 
 | Variável | Valores | Padrão |
 |---|---|---|
