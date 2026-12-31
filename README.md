@@ -2,7 +2,34 @@
 
 API REST para professores e monitores de **Algoritmos e Estruturas de Dados I** (FURG) cadastrarem, revisarem e reaproveitarem questões discursivas, montarem listas e exportarem em LaTeX e DOCX.
 
-> **Situação:** em construção. Este repositório começou só com os documentos; o código chega issue por issue, a partir do marco **M0 Fundação**. Os comandos para rodar o projeto entram aqui na issue #1.
+> **Situação:** em construção. Este repositório começou só com os documentos; o código chega issue por issue, a partir do marco **M0 Fundação**. A issue #1 trouxe o esqueleto do projeto e o portão de qualidade (`make check`); o banco de dados chega na #2.
+
+## Como rodar
+
+Pré-requisitos: [uv](https://docs.astral.sh/uv/) (o CI usa a versão 0.13.13) e `make`. O uv instala o Python 3.12 se ele não estiver na máquina. Docker e dbmate passam a ser necessários com o banco de dados, na issue #2.
+
+```bash
+uv sync                # cria o .venv com o Python 3.12 e as dependências exatas do uv.lock
+cp .env.example .env   # opcional: configuração local (o .env nunca é versionado)
+make run               # sobe a API em http://127.0.0.1:8000; documentação em /docs
+```
+
+| Comando | O que faz |
+|---|---|
+| `make fmt` | Formata o código com o ruff (ordena os imports e aplica o estilo). **Altera arquivos** |
+| `make lint` | Verifica a formatação e o lint com o ruff, sem alterar nada |
+| `make typecheck` | Verifica os tipos com o mypy em modo estrito |
+| `make test` | Roda os testes com o pytest |
+| `make check` | **Portão de qualidade:** `lint`, `typecheck` e `test`. Nunca altera arquivos. É o que o CI roda em todo PR |
+| `make run` | Sobe a API só nesta máquina (`127.0.0.1:8000`), com o uvicorn |
+
+### Configuração
+
+A aplicação lê variáveis de ambiente com o prefixo `BQ_` e, se existir, o arquivo `.env`. Uma variável exportada no terminal vale mais do que a do `.env`. Todas as variáveis estão no [`.env.example`](.env.example).
+
+| Variável | Valores | Padrão |
+|---|---|---|
+| `BQ_NIVEL_LOG` | `DEBUG`, `INFO`, `WARNING` ou `ERROR`: nível do log da aplicação (os logs do próprio uvicorn não mudam) | `INFO` |
 
 ## Como o projeto é desenvolvido
 

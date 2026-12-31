@@ -28,6 +28,7 @@ Python 3.12 · FastAPI · PostgreSQL 17 · psycopg 3 **síncrono** · Pydantic �
 | `make migrate` | Aplica as migrations e regenera `db/schema.sql` |
 | `make fmt` | Formata o código |
 | `make check` | **Portão de qualidade:** formatação, lint, tipos e testes. Precisa do banco no ar (`make db-up`) |
+| `make run` | Sobe a API só em `127.0.0.1:8000` (uvicorn); documentação em `/docs` |
 
 - Rode `make check` antes de cada commit e antes de abrir o PR. Só diga "pronto" com `make check` verde.
 - Use `uv run <comando>` e `uv add <pacote>`. Nunca `pip install`.
