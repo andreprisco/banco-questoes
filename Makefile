@@ -4,7 +4,7 @@
 
 UV_RUN := uv run --locked
 
-.PHONY: fmt lint typecheck test check
+.PHONY: fmt lint typecheck test check run
 
 ## Formata o código: ordena os imports e aplica o estilo do ruff (altera arquivos).
 fmt:
@@ -26,3 +26,8 @@ test:
 
 ## Portão de qualidade: formatação, lint, tipos e testes.
 check: lint typecheck test
+
+## Sobe a API só nesta máquina (127.0.0.1:8000); documentação em http://127.0.0.1:8000/docs.
+## --factory: o uvicorn chama criar_app(), que lê a configuração do ambiente e do .env.
+run:
+	$(UV_RUN) uvicorn --factory banco_questoes.app:criar_app --host 127.0.0.1 --port 8000
