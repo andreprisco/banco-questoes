@@ -1,4 +1,4 @@
-<!-- CLAUDE.md v1.2 (2026-12-20). v1.2: o plano do passo 4 começa pela issue em linguagem simples (#35). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
+<!-- CLAUDE.md v1.3 (2027-01-01). v1.3: comando `make run` na tabela de comandos (#1). v1.2 (2026-12-20): o plano do passo 4 começa pela issue em linguagem simples (#35). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
 # Banco de Questões AED1
 
 API REST para professores e monitores de AED1 (FURG) cadastrarem, revisarem e reaproveitarem questões discursivas, montarem listas e exportarem em LaTeX e DOCX.
@@ -28,6 +28,7 @@ Python 3.12 · FastAPI · PostgreSQL 17 · psycopg 3 **síncrono** · Pydantic �
 | `make migrate` | Aplica as migrations e regenera `db/schema.sql` |
 | `make fmt` | Formata o código |
 | `make check` | **Portão de qualidade:** formatação, lint, tipos e testes. Precisa do banco no ar (`make db-up`) |
+| `make run` | Sobe a API só em `127.0.0.1:8000` (uvicorn); documentação em `/docs` |
 
 - Rode `make check` antes de cada commit e antes de abrir o PR. Só diga "pronto" com `make check` verde.
 - Use `uv run <comando>` e `uv add <pacote>`. Nunca `pip install`.
