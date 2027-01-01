@@ -1,4 +1,4 @@
-<!-- CLAUDE.md v1.2 (2026-12-20). v1.2: o plano do passo 4 começa pela issue em linguagem simples (#35). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
+<!-- CLAUDE.md v1.3 (2027-01-01). v1.3: comando `make run` na tabela de comandos (#1). v1.2 (2026-12-20): o plano do passo 4 começa pela issue em linguagem simples (#35). v1.1: repositório público (segredos, .env.example) e identidade do agente vinda do ambiente (etapa 5). Versões e justificativas: documentos 03-claude-md.md (etapa 4) e 05-repositorio-issues.md (etapa 5). Comentários HTML como este não entram no contexto do agente. -->
 # Banco de Questões AED1
 
 API REST para professores e monitores de AED1 (FURG) cadastrarem, revisarem e reaproveitarem questões discursivas, montarem listas e exportarem em LaTeX e DOCX.
