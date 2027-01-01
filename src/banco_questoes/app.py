@@ -4,6 +4,8 @@ Não há `app` global: quem precisa da aplicação chama `criar_app()`. Os teste
 aplicação nova por teste, e o uvicorn a cria com `--factory`.
 """
 
+from importlib.metadata import version
+
 from fastapi import FastAPI
 
 from banco_questoes.api.saude import roteador as roteador_saude
@@ -21,6 +23,7 @@ def criar_app(configuracoes: Configuracoes | None = None) -> FastAPI:
         configuracoes = Configuracoes()
     configurar_logging(configuracoes.nivel_log)
 
-    app = FastAPI(title="Banco de Questões AED1", version="0.1.0")
+    # A versão vive só no pyproject.toml; aqui ela é lida do pacote instalado pelo uv.
+    app = FastAPI(title="Banco de Questões AED1", version=version("banco-questoes"))
     app.include_router(roteador_saude)
     return app
