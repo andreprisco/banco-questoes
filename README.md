@@ -6,9 +6,11 @@ API REST para professores e monitores de **Algoritmos e Estruturas de Dados I** 
 
 ## Como rodar
 
-Pré-requisitos: [uv](https://docs.astral.sh/uv/) (o CI usa a versão 0.13.13) e `make`. O uv instala o Python 3.12 se ele não estiver na máquina. Docker e dbmate passam a ser necessários com o banco de dados, na issue #2.
+Pré-requisitos: `git`, [uv](https://docs.astral.sh/uv/) (o CI usa a versão 0.13.13) e `make`. O uv instala o Python 3.12 se ele não estiver na máquina. Docker e dbmate passam a ser necessários com o banco de dados, na issue #2.
 
 ```bash
+git clone https://github.com/andreprisco/banco-questoes.git   # baixa o repositório
+cd banco-questoes       # entra na pasta do projeto
 uv sync                # cria o .venv com o Python 3.12 e as dependências exatas do uv.lock
 cp .env.example .env   # opcional: configuração local (o .env nunca é versionado)
 make run               # sobe a API em http://127.0.0.1:8000; documentação em /docs
